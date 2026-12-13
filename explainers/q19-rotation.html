@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第19题 旋转动画讲解</title>
+<meta name="claude:search" content="一道初中几何题的分步动画讲解：边长为2的等边三角形绕顶点A逆时针旋转，求点C第一次落在半径为√2的圆上时旋转角的正切值。可逐步点击查看辅助线、拖动滑块控制旋转角，实时显示OC的长度。类似几何画板演示。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1622);--ink:light-dark(#13233a,#e6edf6);--mute:light-dark(#5b6b80,#9aabc0);
+--band:light-dark(#e8f3fb,#142236);--line:light-dark(#d5e2ee,#263a55);
+--circ:light-dark(#1f7ac4,#5fb2f2);--tri:light-dark(#9aa8b8,#5d6f86);--acc:light-dark(#e2541b,#ff8a4c);
+--ok:light-dark(#0f8a5f,#3fd29a);--track:light-dark(#b06ad8,#c99bf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);padding:20px 16px 16px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:800}
+header p{margin:0;color:var(--mute);max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:20px 16px 40px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;position:sticky;top:12px}
+@media(max-width:820px){figure{position:static}}
+svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+svg text{font:600 15px "Noto Sans SC",system-ui,sans-serif;fill:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.ctrl label{font-weight:600}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:var(--acc)}
+button{font:600 16px inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--band);color:var(--ink);cursor:pointer}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--circ);outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.read div{background:var(--band);border-radius:10px;padding:8px 10px}
+.read small{display:block;color:var(--mute);font-size:13px}
+.read b{font-size:20px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;opacity:.55;transition:opacity .2s}
+li.on{opacity:1;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+li.done{opacity:.85}
+li h3{margin:0 0 4px;font-size:17px}
+li p{margin:0}
+.nav{display:flex;gap:10px;margin-bottom:12px}
+.ans{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--acc);color:#fff}
+.ans b{font-size:28px}
+em{font-style:normal;color:var(--acc);font-weight:600}
+@media(prefers-reduced-motion:reduce){li{transition:none}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>旋转 30°，所以 tan = √3⁄3</h1>
+<p>第19题：等边△ABC 边长为 2，A、B 在半径为 √2 的⊙O 上，C 在圆内。△ABC 绕 A 逆时针旋转，C 第一次落在圆上时，旋转角的正切值是多少？按步骤点下去，或直接拖动滑块。</p>
+</div></header>
+<main>
+<figure>
+<svg id="pic" viewBox="-215 -200 400 390" role="img" aria-label="题目图形动画"></svg>
+<div class="ctrl">
+<label for="ang">旋转角</label>
+<input type="range" id="ang" min="0" max="60" step="0.5" value="0">
+<button id="play" class="go">▶ 播放旋转</button>
+</div>
+<div class="read">
+<div><small>旋转角 ∠CAC′</small><b id="rPhi">0°</b></div>
+<div><small>OC′ 长度（半径 √2≈1.414）</small><b id="rOC">0.732</b></div>
+<div><small>C′ 的位置</small><b id="rPos">圆内</b></div>
+</div>
+</figure>
+<section>
+<div class="nav"><button id="prev">← 上一步</button><button id="next" class="go">下一步 →</button></div>
+<ol id="steps"></ol>
+<div class="ans">答案：旋转角 = 90° − 60° = 30°，tan 30° = <b>√3⁄3</b></div>
+</section>
+</main>
+<script>
+{
+const S=[
+['看清条件','AB=2 是⊙O 的一条弦，C 在圆内。整个三角形绕 A 转，A 不动。'],
+['C 走的是一段圆弧','旋转时 AC=2 始终不变，所以 C 在以 A 为圆心、2 为半径的<em>紫色虚线圆</em>上移动。'],
+['"落在圆上" = 两圆交点','紫色圆与⊙O 的交点有两个：一个是 B（AB=2），另一个记作 <em>D</em>（AD=2）。C 第一次落到⊙O 上，就是到达 D。'],
+['算 ∠AOB 和 ∠AOD','OA=OB=√2，AB=2，有 OA²+OB²=2+2=4=AB²，所以 <em>∠AOB=90°</em>。同理 OA=OD=√2，AD=2，<em>∠AOD=90°</em>。'],
+['BD 是直径','∠BOD=90°+90°=180°，B、O、D 共线，BD 是直径。直径所对的圆周角 <em>∠BAD=90°</em>。'],
+['得出旋转角','∠BAC=60°（等边三角形），逆时针转过 ∠CAD=90°−60°=<em>30°</em>。点“播放”看 C 正好停在 D。tan30°=√3⁄3。']
+];
+const svg=document.getElementById('pic'),ang=document.getElementById('ang'),list=document.getElementById('steps');
+const rPhi=document.getElementById('rPhi'),rOC=document.getElementById('rOC'),rPos=document.getElementById('rPos');
+let step=0,phi=0,raf=0;
+const R2=Math.SQRT2,k=100,rad=d=>d*Math.PI/180;
+const P=(x,y)=>[x*k,-y*k];
+const A=[-1,-1],B=[1,-1],O=[0,0],D=[-1,1];
+const onA=t=>[A[0]+2*Math.cos(rad(t)),A[1]+2*Math.sin(rad(t))];
+const ln=(p,q,c,w=2,d='')=>{const[a,b]=P(...p),[e,f]=P(...q);return `<line x1="${a}" y1="${b}" x2="${e}" y2="${f}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`};
+const dot=(p,c)=>{const[a,b]=P(...p);return `<circle cx="${a}" cy="${b}" r="4.5" fill="${c}"/>`};
+const lab=(p,t,dx,dy,c='var(--ink)')=>{const[a,b]=P(...p);return `<text x="${a+dx}" y="${b+dy}" style="fill:${c}" text-anchor="middle" dominant-baseline="middle">${t}</text>`};
+const arc=(v,r,a1,a2,c,w=2)=>{const[x,y]=P(...v),s=[x+r*Math.cos(rad(a1)),y-r*Math.sin(rad(a1))],e=[x+r*Math.cos(rad(a2)),y-r*Math.sin(rad(a2))];return `<path d="M${s} A${r} ${r} 0 ${a2-a1>180?1:0} 0 ${e}" fill="none" stroke="${c}" stroke-width="${w}"/>`};
+const sq=(v,a1,a2,c)=>{const s=.16,u=[Math.cos(rad(a1)),Math.sin(rad(a1))],w=[Math.cos(rad(a2)),Math.sin(rad(a2))];
+const p1=[v[0]+s*u[0],v[1]+s*u[1]],p2=[v[0]+s*(u[0]+w[0]),v[1]+s*(u[1]+w[1])],p3=[v[0]+s*w[0],v[1]+s*w[1]];
+return `<polyline points="${[p1,p2,p3].map(p=>P(...p)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.8"/>`};
+const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+function draw(){
+const C0=onA(60),B1=onA(phi),C1=onA(60+phi);
+let h=`<circle cx="0" cy="0" r="${R2*k}" fill="none" stroke="var(--circ)" stroke-width="2.5"/>`;
+if(step>=1){const pts=[];for(let t=-8;t<=128;t+=2)pts.push(P(...onA(t)));h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--track)" stroke-width="2" stroke-dasharray="6 6"/>`}
+if(step>=3){h+=ln(O,A,'var(--mute)',1.6)+ln(O,B,'var(--mute)',1.6)+ln(O,D,'var(--mute)',1.6)+sq(O,225,315,'var(--mute)')+sq(O,135,225,'var(--mute)')
++lab(mid(O,A),'√2',-14,-10,'var(--mute)')+lab(mid(O,B),'√2',14,-10,'var(--mute)')+lab(mid(O,D),'√2',-14,10,'var(--mute)')}
+if(step>=4){h+=ln(B,D,'var(--circ)',2,'2 5')+ln(A,D,'var(--ok)',2.2)+sq(A,0,90,'var(--ok)')}
+const ghost=phi>0;
+h+=`<polygon points="${[A,B,C0].map(p=>P(...p)).join(' ')}" fill="${ghost?'none':'color-mix(in srgb,var(--acc) 14%,transparent)'}" stroke="${ghost?'var(--tri)':'var(--acc)'}" stroke-width="${ghost?1.6:2.6}" ${ghost?'stroke-dasharray="5 4"':''}/>`;
+if(step>=5||ghost){h+=arc(A,34,0,60,'var(--mute)')+lab(A,'60°',48,-26,'var(--mute)')}
+if(ghost){h+=`<polygon points="${[A,B1,C1].map(p=>P(...p)).join(' ')}" fill="color-mix(in srgb,var(--acc) 16%,transparent)" stroke="var(--acc)" stroke-width="2.6"/>`
++arc(A,62,60,60+phi,'var(--acc)',3)+lab(onA(60+phi/2).map((v,i)=>A[i]+(v-A[i])*.42),`${+phi.toFixed(1)}°`,6,0,'var(--acc)')}
+h+=dot(O,'var(--ink)')+lab(O,'O',12,14)+dot(A,'var(--ink)')+lab(A,'A',-14,10)+dot(B,'var(--ink)')+lab(B,'B',14,12)
++dot(C0,ghost?'var(--tri)':'var(--ink)')+lab(C0,'C',14,-6,ghost?'var(--mute)':'var(--ink)');
+if(step>=2)h+=dot(D,'var(--ok)')+lab(D,'D',-14,-12,'var(--ok)');
+if(ghost){h+=dot(C1,'var(--acc)')+lab(C1,'C′',16,-14,'var(--acc)')+dot(B1,'var(--acc)')+lab(B1,'B′',16,8,'var(--acc)')}
+svg.innerHTML=h;
+const oc=Math.hypot(...C1),d=oc-R2;
+rPhi.textContent=`${+phi.toFixed(1)}°`;rOC.textContent=oc.toFixed(3);
+rPos.textContent=Math.abs(d)<0.004?'恰在圆上 ✓':d<0?'圆内':'圆外';rPos.style.color=Math.abs(d)<0.004?'var(--ok)':'';
+}
+function setStep(n){step=Math.max(0,Math.min(S.length-1,n));
+list.innerHTML=S.map((s,i)=>`<li class="${i===step?'on':i<step?'done':''}" data-i="${i}"><h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+document.getElementById('prev').disabled=step===0;document.getElementById('next').disabled=step===S.length-1;
+if(step===S.length-1)play();else{cancelAnimationFrame(raf);phi=0;ang.value=0}
+draw()}
+function play(){cancelAnimationFrame(raf);if(step<4)step=4,setStepUI();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){phi=30;ang.value=30;draw();return}
+const t0=performance.now();phi=0;
+const tick=t=>{const u=Math.min(1,(t-t0)/2200);phi=30*(1-(1-u)**3);ang.value=phi;draw();if(u<1)raf=requestAnimationFrame(tick)};
+raf=requestAnimationFrame(tick)}
+function setStepUI(){list.innerHTML=S.map((s,i)=>`<li class="${i===step?'on':i<step?'done':''}" data-i="${i}"><h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p></li>`).join('')}
+document.getElementById('prev').onclick=()=>setStep(step-1);
+document.getElementById('next').onclick=()=>setStep(step+1);
+document.getElementById('play').onclick=()=>{if(step<S.length-1){step=S.length-1;setStepUI();document.getElementById('next').disabled=true;document.getElementById('prev').disabled=false}play()};
+list.onclick=e=>{const li=e.target.closest('li');if(li)setStep(+li.dataset.i)};
+ang.oninput=()=>{cancelAnimationFrame(raf);phi=+ang.value;draw()};
+addEventListener('keydown',e=>{if(e.target===ang)return;if(e.key==='ArrowRight')setStep(step+1);if(e.key==='ArrowLeft')setStep(step-1)});
+setStep(0);
+}
+</script>
+</body>
+</html>
