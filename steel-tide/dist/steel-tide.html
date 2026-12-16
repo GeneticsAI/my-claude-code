@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>钢潮指令 · Steel Tide Command</title>
+<meta name="claude:search" content="钢潮指令（Steel Tide Command）是一款原创 2D 俯视角即时战略游戏，类似经典的红色警戒风格 RTS。玩家建造基地、采集青色晶矿、管理电力、训练步兵与坦克，在战争迷雾中对抗电脑 AI。包含三关战役与遭遇战，冷蓝灰的铁穹联盟对阵橙红色的熔炉帝国，画面与音乐全部由代码实时生成。">
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; user-select: none; -webkit-user-select: none; }
   #wrap { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
@@ -88,6 +89,11 @@
     return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
   }
   ST.hash2 = hash2;
+  // 安全的本地存储（沙盒环境中 localStorage 可能不可用）
+  ST.store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 忽略 */ } }
+  };
   ST.valueNoise = valueNoise;
 
   // ---- 二叉堆（A* open 表）----
@@ -2183,13 +2189,13 @@
   class AudioSys {
     constructor() {
       this.ctx = null;
-      const s = JSON.parse(localStorage.getItem('steeltide.audio') || '{}');
+      const s = JSON.parse(ST.store.get('steeltide.audio', null) || '{}');
       this.musicVol = s.music == null ? 0.45 : s.music;
       this.sfxVol = s.sfx == null ? 0.7 : s.sfx;
       this.song = null; this.step = 0; this.nextTime = 0; this.timer = null;
       this.lastPlay = {}; this.voices = 0;
     }
-    save() { localStorage.setItem('steeltide.audio', JSON.stringify({ music: this.musicVol, sfx: this.sfxVol })); }
+    save() { ST.store.set('steeltide.audio', JSON.stringify({ music: this.musicVol, sfx: this.sfxVol })); }
     init() {
       if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -2706,9 +2712,9 @@
 
   const UI = ST.UI = {
     tab: 'building', icons: {}, hoverBtn: null, scroll: 0, minimapDrag: false,
-    settings: Object.assign({ edgeScroll: true, showFps: true, difficulty: 'normal' }, JSON.parse(localStorage.getItem('steeltide.settings') || '{}'))
+    settings: Object.assign({ edgeScroll: true, showFps: true, difficulty: 'normal' }, JSON.parse(ST.store.get('steeltide.settings', null) || '{}'))
   };
-  UI.saveSettings = () => localStorage.setItem('steeltide.settings', JSON.stringify(UI.settings));
+  UI.saveSettings = () => ST.store.set('steeltide.settings', JSON.stringify(UI.settings));
 
   UI.init = function () {
     SB.x = L().W - L().right; SB.w = L().right;
@@ -3191,7 +3197,7 @@
     return '<select id="diff">' + Object.keys(D).map((k) => '<option value="' + k + '"' + (UI.settings.difficulty === k ? ' selected' : '') + '>' + D[k].label + '（敌方收入 ×' + D[k].incomeMultiplier + '）</option>').join('') + '</select>';
   };
   UI.showCampaign = function () {
-    const prog = +(localStorage.getItem('steeltide.progress') || 0);
+    const prog = +(ST.store.get('steeltide.progress', null) || 0);
     const lv = ST.data.levels.campaign;
     const p = UI.panel(`
       <h2>战役 · 铁穹联盟</h2>
@@ -3200,7 +3206,7 @@
       <div class="row"><button data-a="back">返回</button><button data-a="unlock" class="ghost">解锁全部关卡</button></div>`);
     p.querySelectorAll('.level').forEach((b) => (b.onclick = () => { UI.settings.difficulty = p.querySelector('#diff').value; UI.saveSettings(); UI.showBriefing(+b.dataset.i); }));
     p.querySelector('[data-a=back]').onclick = UI.showMain;
-    p.querySelector('[data-a=unlock]').onclick = () => { localStorage.setItem('steeltide.progress', '2'); UI.showCampaign(); };
+    p.querySelector('[data-a=unlock]').onclick = () => { ST.store.set('steeltide.progress', '2'); UI.showCampaign(); };
   };
   UI.showBriefing = function (i) {
     const l = ST.data.levels.campaign[i];
@@ -3816,8 +3822,8 @@
       this.result = { victory, reason, time: this.time };
       ST.Audio.sfx(victory ? 'victory' : 'defeat');
       if (victory && this.mode === 'campaign') {
-        const prog = +(localStorage.getItem('steeltide.progress') || 0);
-        if (this.levelIndex + 1 > prog) localStorage.setItem('steeltide.progress', String(this.levelIndex + 1));
+        const prog = +(ST.store.get('steeltide.progress', null) || 0);
+        if (this.levelIndex + 1 > prog) ST.store.set('steeltide.progress', String(this.levelIndex + 1));
       }
       setTimeout(() => ST.UI.showEnd(this), 1200);
     }

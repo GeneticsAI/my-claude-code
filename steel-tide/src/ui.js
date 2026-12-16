@@ -9,9 +9,9 @@
 
   const UI = ST.UI = {
     tab: 'building', icons: {}, hoverBtn: null, scroll: 0, minimapDrag: false,
-    settings: Object.assign({ edgeScroll: true, showFps: true, difficulty: 'normal' }, JSON.parse(localStorage.getItem('steeltide.settings') || '{}'))
+    settings: Object.assign({ edgeScroll: true, showFps: true, difficulty: 'normal' }, JSON.parse(ST.store.get('steeltide.settings', null) || '{}'))
   };
-  UI.saveSettings = () => localStorage.setItem('steeltide.settings', JSON.stringify(UI.settings));
+  UI.saveSettings = () => ST.store.set('steeltide.settings', JSON.stringify(UI.settings));
 
   UI.init = function () {
     SB.x = L().W - L().right; SB.w = L().right;
@@ -494,7 +494,7 @@
     return '<select id="diff">' + Object.keys(D).map((k) => '<option value="' + k + '"' + (UI.settings.difficulty === k ? ' selected' : '') + '>' + D[k].label + '（敌方收入 ×' + D[k].incomeMultiplier + '）</option>').join('') + '</select>';
   };
   UI.showCampaign = function () {
-    const prog = +(localStorage.getItem('steeltide.progress') || 0);
+    const prog = +(ST.store.get('steeltide.progress', null) || 0);
     const lv = ST.data.levels.campaign;
     const p = UI.panel(`
       <h2>战役 · 铁穹联盟</h2>
@@ -503,7 +503,7 @@
       <div class="row"><button data-a="back">返回</button><button data-a="unlock" class="ghost">解锁全部关卡</button></div>`);
     p.querySelectorAll('.level').forEach((b) => (b.onclick = () => { UI.settings.difficulty = p.querySelector('#diff').value; UI.saveSettings(); UI.showBriefing(+b.dataset.i); }));
     p.querySelector('[data-a=back]').onclick = UI.showMain;
-    p.querySelector('[data-a=unlock]').onclick = () => { localStorage.setItem('steeltide.progress', '2'); UI.showCampaign(); };
+    p.querySelector('[data-a=unlock]').onclick = () => { ST.store.set('steeltide.progress', '2'); UI.showCampaign(); };
   };
   UI.showBriefing = function (i) {
     const l = ST.data.levels.campaign[i];

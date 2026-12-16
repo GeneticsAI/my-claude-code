@@ -473,8 +473,8 @@
       this.result = { victory, reason, time: this.time };
       ST.Audio.sfx(victory ? 'victory' : 'defeat');
       if (victory && this.mode === 'campaign') {
-        const prog = +(localStorage.getItem('steeltide.progress') || 0);
-        if (this.levelIndex + 1 > prog) localStorage.setItem('steeltide.progress', String(this.levelIndex + 1));
+        const prog = +(ST.store.get('steeltide.progress', null) || 0);
+        if (this.levelIndex + 1 > prog) ST.store.set('steeltide.progress', String(this.levelIndex + 1));
       }
       setTimeout(() => ST.UI.showEnd(this), 1200);
     }

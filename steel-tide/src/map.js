@@ -37,6 +37,11 @@
     return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
   }
   ST.hash2 = hash2;
+  // 安全的本地存储（沙盒环境中 localStorage 可能不可用）
+  ST.store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 忽略 */ } }
+  };
   ST.valueNoise = valueNoise;
 
   // ---- 二叉堆（A* open 表）----

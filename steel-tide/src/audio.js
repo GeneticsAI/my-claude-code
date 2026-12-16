@@ -48,13 +48,13 @@
   class AudioSys {
     constructor() {
       this.ctx = null;
-      const s = JSON.parse(localStorage.getItem('steeltide.audio') || '{}');
+      const s = JSON.parse(ST.store.get('steeltide.audio', null) || '{}');
       this.musicVol = s.music == null ? 0.45 : s.music;
       this.sfxVol = s.sfx == null ? 0.7 : s.sfx;
       this.song = null; this.step = 0; this.nextTime = 0; this.timer = null;
       this.lastPlay = {}; this.voices = 0;
     }
-    save() { localStorage.setItem('steeltide.audio', JSON.stringify({ music: this.musicVol, sfx: this.sfxVol })); }
+    save() { ST.store.set('steeltide.audio', JSON.stringify({ music: this.musicVol, sfx: this.sfxVol })); }
     init() {
       if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
