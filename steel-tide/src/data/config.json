@@ -1,0 +1,90 @@
+{
+  "tileSize": 32,
+  "buildRadius": 6,
+  "lowPowerSpeedFactor": 0.5,
+  "ruinRestoreCostRatio": 0.3,
+  "ruinRestoreTimeRatio": 0.4,
+  "ruinLifetime": 240,
+  "sellRefundRatio": 0.5,
+  "maxQueuePerCategory": 5,
+  "oreNodeMax": 5000,
+  "unloadTime": 1.2,
+  "defaultSight": 6,
+  "buildingSight": 5,
+  "engineerRepairRate": 25,
+  "assistRadius": 5,
+  "idleChaseLeash": 8,
+  "retaliateChaseLeash": 16,
+  "underAttackNoticeInterval": 12,
+  "lowFundsNoticeInterval": 4,
+  "scrollSpeed": 900,
+  "edgeScrollMargin": 14,
+  "startCredits": 2000,
+  "difficulty": {
+    "easy": {
+      "label": "简单",
+      "incomeMultiplier": 1.0,
+      "buildSpeedMultiplier": 1.0
+    },
+    "normal": {
+      "label": "普通",
+      "incomeMultiplier": 1.3,
+      "buildSpeedMultiplier": 1.15
+    },
+    "hard": {
+      "label": "困难",
+      "incomeMultiplier": 1.6,
+      "buildSpeedMultiplier": 1.3
+    }
+  },
+  "ai": {
+    "economyPhaseEnd": 240,
+    "attackGroupMin": 8,
+    "attackGroupMax": 12,
+    "retreatLossRatio": 0.6,
+    "defenseRadius": 10,
+    "thinkInterval": 1.0,
+    "powerMargin": 10,
+    "turretCount": 3,
+    "targetCollectors": {
+      "dome": 8,
+      "forge": 3
+    },
+    "unitWeights": {
+      "dome": {
+        "lightInfantry": 3,
+        "assaultCar": 3,
+        "heavyTank": 4,
+        "scoutDrone": 0.3
+      },
+      "forge": {
+        "shieldTrooper": 3,
+        "rocketTrooper": 3,
+        "railgunCar": 3,
+        "flameMech": 3
+      }
+    }
+  },
+  "factions": {
+    "dome": {
+      "name": "铁穹联盟",
+      "short": "铁穹",
+      "color": "#7fa6c9",
+      "accent": "#bfe4ff",
+      "desc": "冷蓝灰 · 科技与机动"
+    },
+    "forge": {
+      "name": "熔炉帝国",
+      "short": "熔炉",
+      "color": "#d9653b",
+      "accent": "#ffb347",
+      "desc": "暖橙红 · 重装与范围伤害"
+    }
+  },
+  "playerColors": [
+    "#4fd1ff",
+    "#ff5a3c",
+    "#c8c8c8",
+    "#b06cff"
+  ]
+}

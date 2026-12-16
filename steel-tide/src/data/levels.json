@@ -1,0 +1,339 @@
+{
+  "_说明": "坐标单位均为格。建筑坐标为左上角。terrain=地形块(椭圆+噪声)，rivers=不可通行的河流折线，bridges=把河流格子变成桥(broken=断桥)，clusters=障碍物群，scatter=随机散布的障碍物，ore=晶矿区。",
+  "campaign": [
+    {
+      "id": "tundra-ferry",
+      "name": "第一关 · 冻原渡口",
+      "music": "tundra",
+      "width": 80, "height": 56, "seed": 1107,
+      "baseTerrain": "tundra",
+      "briefing": "指挥官，熔炉帝国在冰河对岸建立了一座前哨站。先熟悉基地运作：建造发电站和精炼厂、采集晶矿、训练步兵，然后越过冰封渡口摧毁敌方前哨站。\n\n情报显示，我方两名工程师被困在河东南岸的废墟附近，请设法营救。",
+      "terrain": [
+        { "type": "desert", "x": 70, "y": 6, "rx": 9, "ry": 5, "noise": 0.4 },
+        { "type": "desert", "x": 22, "y": 50, "rx": 8, "ry": 4, "noise": 0.4 }
+      ],
+      "rivers": [
+        { "type": "icewater", "width": 4, "points": [[40, -2], [38, 10], [42, 22], [39, 34], [41, 46], [39, 58]] }
+      ],
+      "bridges": [
+        { "x": 33, "y": 13, "w": 14, "h": 3 },
+        { "x": 33, "y": 43, "w": 14, "h": 3 }
+      ],
+      "clusters": [
+        { "type": "rock", "x": 22, "y": 7, "r": 2.5, "density": 0.6 },
+        { "type": "iceberg", "x": 28, "y": 30, "r": 2.0, "density": 0.6 },
+        { "type": "ruins", "x": 58, "y": 52, "r": 2.5, "density": 0.5 },
+        { "type": "ruins", "x": 50, "y": 50, "r": 1.5, "density": 0.6 },
+        { "type": "iceberg", "x": 60, "y": 12, "r": 2.0, "density": 0.5 }
+      ],
+      "scatter": { "rock": 22, "iceberg": 26, "ruins": 6 },
+      "ore": [
+        { "x": 18, "y": 17, "r": 2.5, "nodes": 10, "amount": 2000 },
+        { "x": 15, "y": 41, "r": 2.5, "nodes": 8, "amount": 2000 },
+        { "x": 57, "y": 38, "r": 3, "nodes": 10, "amount": 3000 }
+      ],
+      "players": [
+        {
+          "faction": "dome", "human": true, "credits": 2500, "camera": [10, 27],
+          "entities": [
+            { "building": "cc", "x": 8, "y": 25 },
+            { "unit": "engineer", "x": 13, "y": 29, "count": 2 },
+            { "unit": "lightInfantry", "x": 14, "y": 25, "count": 4 }
+          ]
+        },
+        {
+          "faction": "forge", "ai": "outpost", "credits": 0,
+          "entities": [
+            { "building": "barracks", "x": 64, "y": 23 },
+            { "building": "power", "x": 68, "y": 23 },
+            { "building": "power", "x": 66, "y": 28 },
+            { "building": "turret", "x": 61, "y": 26 },
+            { "unit": "shieldTrooper", "x": 62, "y": 30, "count": 3 },
+            { "unit": "rocketTrooper", "x": 66, "y": 32, "count": 1 },
+            { "unit": "shieldTrooper", "x": 60, "y": 47, "count": 2, "tag": "guards" }
+          ]
+        },
+        {
+          "faction": "dome", "neutral": true, "credits": 0,
+          "entities": [
+            { "unit": "engineer", "x": 54, "y": 47, "count": 2, "tag": "trapped" }
+          ]
+        }
+      ],
+      "tutorial": [
+        { "text": "教程 1/5：在右侧【建筑】栏点击「聚变发电站」，建造完成后点击地图上的绿色区域放置。", "check": { "type": "hasBuilding", "building": "power" } },
+        { "text": "教程 2/5：建造「晶矿精炼厂」。精炼厂是晶矿入账的地方，建成时会附赠一名工程师。", "check": { "type": "hasBuilding", "building": "refinery" } },
+        { "text": "教程 3/5：左键选中工程师，右键点击青色晶矿开始采矿。采集 200 晶矿。", "check": { "type": "harvested", "amount": 200 } },
+        { "text": "教程 4/5：建造「兵营」。", "check": { "type": "hasBuilding", "building": "barracks" } },
+        { "text": "教程 5/5：在【单位】栏训练 5 名轻步兵。提示：选中兵营后右键地面可设置集结点；Ctrl+数字键可以编组。", "check": { "type": "trained", "unit": "lightInfantry", "count": 5 } }
+      ],
+      "objectives": {
+        "main": { "type": "destroyAll", "text": "摧毁敌方前哨站的全部建筑" },
+        "optional": [
+          { "type": "rescue", "text": "在 5:00 前营救被困的工程师（我方部队靠近并清除周围敌军）", "tag": "trapped", "owner": 2, "radius": 3, "clearRadius": 6, "deadline": 300, "guardTag": "guards" }
+        ]
+      }
+    },
+    {
+      "id": "lava-canyon",
+      "name": "第二关 · 熔岩峡谷",
+      "music": "lava",
+      "width": 96, "height": 64, "seed": 2203,
+      "baseTerrain": "lavaland",
+      "briefing": "熔岩峡谷是这片区域最富饶的晶矿带，但只有一座窄桥横跨熔岩河。我方资源紧张，必须夺下峡谷矿区：摧毁区域内的敌方建筑，并在矿区内建立我们的精炼厂。\n\n注意保护车辆——前线急需它们。\n\n提示：建筑只能建在已有建筑 6 格范围内，可以用发电站等低价建筑一路向峡谷延伸基地。",
+      "terrain": [
+        { "type": "desert", "x": 8, "y": 32, "rx": 12, "ry": 20, "noise": 0.5 },
+        { "type": "desert", "x": 90, "y": 30, "rx": 8, "ry": 12, "noise": 0.5 }
+      ],
+      "rivers": [
+        { "type": "lava", "width": 5, "points": [[48, -2], [47, 16], [49, 30], [48, 46], [47, 66]] },
+        { "type": "chasm", "width": 7, "points": [[30, 2], [40, 9], [56, 9], [66, 2]] },
+        { "type": "chasm", "width": 7, "points": [[30, 62], [40, 55], [56, 55], [66, 62]] }
+      ],
+      "bridges": [
+        { "x": 41, "y": 31, "w": 14, "h": 3 }
+      ],
+      "clusters": [
+        { "type": "rock", "x": 34, "y": 18, "r": 2.5, "density": 0.6 },
+        { "type": "rock", "x": 62, "y": 46, "r": 2.5, "density": 0.6 },
+        { "type": "rock", "x": 30, "y": 44, "r": 2, "density": 0.5 },
+        { "type": "rock", "x": 66, "y": 18, "r": 2, "density": 0.5 },
+        { "type": "ruins", "x": 20, "y": 52, "r": 2, "density": 0.5 }
+      ],
+      "scatter": { "rock": 40, "ruins": 8 },
+      "ore": [
+        { "x": 16, "y": 21, "r": 1.5, "nodes": 5, "amount": 1500 },
+        { "x": 41, "y": 25, "r": 3, "nodes": 12, "amount": 4000 },
+        { "x": 55, "y": 39, "r": 3, "nodes": 12, "amount": 4000 },
+        { "x": 80, "y": 44, "r": 2, "nodes": 7, "amount": 2500 }
+      ],
+      "zones": { "canyon": { "x": 35, "y": 19, "w": 26, "h": 26, "label": "峡谷矿区" } },
+      "players": [
+        {
+          "faction": "dome", "human": true, "credits": 1500, "camera": [10, 31],
+          "entities": [
+            { "building": "cc", "x": 6, "y": 30 },
+            { "building": "power", "x": 6, "y": 26 },
+            { "building": "refinery", "x": 11, "y": 26, "noFreeUnit": true },
+            { "unit": "engineer", "x": 13, "y": 23, "count": 3 },
+            { "unit": "lightInfantry", "x": 14, "y": 32, "count": 4 },
+            { "unit": "assaultCar", "x": 16, "y": 35, "count": 3 }
+          ]
+        },
+        {
+          "faction": "forge", "ai": "full", "credits": 1500, "attackDelay": 420,
+          "entities": [
+            { "building": "cc", "x": 86, "y": 29 },
+            { "building": "power", "x": 86, "y": 25 },
+            { "building": "power", "x": 90, "y": 25 },
+            { "building": "refinery", "x": 79, "y": 38 },
+            { "building": "barracks", "x": 82, "y": 24 },
+            { "building": "power", "x": 56, "y": 27 },
+            { "building": "barracks", "x": 56, "y": 34 },
+            { "building": "turret", "x": 54, "y": 30 },
+            { "unit": "shieldTrooper", "x": 57, "y": 31, "count": 3, "tag": "garrison" },
+            { "unit": "rocketTrooper", "x": 58, "y": 30, "count": 2, "tag": "garrison" },
+            { "unit": "craftsman", "x": 84, "y": 33, "count": 1 },
+            { "unit": "shieldTrooper", "x": 82, "y": 33, "count": 2 }
+          ]
+        }
+      ],
+      "objectives": {
+        "main": { "type": "captureZone", "zone": "canyon", "building": "refinery", "text": "占领峡谷矿区：清除区域内敌方建筑，并在区域内建成一座精炼厂" },
+        "optional": [
+          { "type": "noVehicleLoss", "duration": 480, "text": "8:00 内不损失任何车辆" }
+        ]
+      }
+    },
+    {
+      "id": "broken-bridge",
+      "name": "第三关 · 断桥要塞",
+      "music": "fortress",
+      "width": 96, "height": 80, "seed": 3319,
+      "baseTerrain": "desert",
+      "briefing": "熔炉帝国的主力要塞就在冰河北岸。中央的两座大桥已被炸断，只剩东西两侧的桥梁可以通行，而且都有炮塔群把守。\n\n敌方拥有完整的生产体系并会主动进攻。摧毁敌方指挥中心，结束这场战争。",
+      "terrain": [
+        { "type": "tundra", "x": 48, "y": 10, "rx": 50, "ry": 22, "noise": 0.45 },
+        { "type": "lavaland", "x": 84, "y": 66, "rx": 10, "ry": 8, "noise": 0.5 },
+        { "type": "lavaland", "x": 10, "y": 18, "rx": 7, "ry": 6, "noise": 0.5 }
+      ],
+      "rivers": [
+        { "type": "icewater", "width": 5, "points": [[-2, 40], [20, 38], [48, 41], [76, 38], [98, 40]] }
+      ],
+      "bridges": [
+        { "x": 16, "y": 32, "w": 4, "h": 14 },
+        { "x": 78, "y": 31, "w": 4, "h": 14 },
+        { "x": 33, "y": 33, "w": 4, "h": 14, "broken": true },
+        { "x": 58, "y": 33, "w": 4, "h": 14, "broken": true }
+      ],
+      "clusters": [
+        { "type": "ruins", "x": 35, "y": 30, "r": 2.5, "density": 0.5 },
+        { "type": "ruins", "x": 60, "y": 50, "r": 2.5, "density": 0.5 },
+        { "type": "rock", "x": 26, "y": 56, "r": 3, "density": 0.55 },
+        { "type": "rock", "x": 70, "y": 56, "r": 3, "density": 0.55 },
+        { "type": "iceberg", "x": 30, "y": 22, "r": 2.5, "density": 0.55 },
+        { "type": "iceberg", "x": 68, "y": 24, "r": 2.5, "density": 0.55 }
+      ],
+      "scatter": { "rock": 30, "iceberg": 20, "ruins": 12 },
+      "ore": [
+        { "x": 59, "y": 64, "r": 3, "nodes": 10, "amount": 3000 },
+        { "x": 31, "y": 70, "r": 2.5, "nodes": 8, "amount": 2500 },
+        { "x": 8, "y": 54, "r": 2.5, "nodes": 8, "amount": 3000 },
+        { "x": 88, "y": 54, "r": 2.5, "nodes": 8, "amount": 3000 },
+        { "x": 62, "y": 18, "r": 3, "nodes": 10, "amount": 3000 },
+        { "x": 30, "y": 12, "r": 2.5, "nodes": 8, "amount": 2500 },
+        { "x": 9, "y": 25, "r": 2, "nodes": 6, "amount": 2500 },
+        { "x": 87, "y": 25, "r": 2, "nodes": 6, "amount": 2500 }
+      ],
+      "players": [
+        {
+          "faction": "dome", "human": true, "credits": 3000, "camera": [47, 66],
+          "entities": [
+            { "building": "cc", "x": 46, "y": 68 },
+            { "building": "power", "x": 41, "y": 68 },
+            { "building": "power", "x": 41, "y": 72 },
+            { "building": "refinery", "x": 52, "y": 66, "noFreeUnit": true },
+            { "building": "barracks", "x": 42, "y": 63 },
+            { "unit": "engineer", "x": 55, "y": 70, "count": 3 },
+            { "unit": "lightInfantry", "x": 47, "y": 60, "count": 6 },
+            { "unit": "assaultCar", "x": 51, "y": 61, "count": 2 },
+            { "unit": "heavyTank", "x": 44, "y": 59, "count": 2 }
+          ]
+        },
+        {
+          "faction": "forge", "ai": "full", "credits": 3000, "attackDelay": 360,
+          "entities": [
+            { "building": "cc", "x": 46, "y": 6 },
+            { "building": "power", "x": 41, "y": 6 },
+            { "building": "power", "x": 52, "y": 6 },
+            { "building": "power", "x": 41, "y": 10 },
+            { "building": "power", "x": 37, "y": 6 },
+            { "building": "refinery", "x": 56, "y": 12 },
+            { "building": "barracks", "x": 42, "y": 15 },
+            { "building": "workshop", "x": 49, "y": 12 },
+            { "building": "techcenter", "x": 45, "y": 11 },
+            { "building": "turret", "x": 14, "y": 30 },
+            { "building": "turret", "x": 21, "y": 30 },
+            { "building": "turret", "x": 17, "y": 27 },
+            { "building": "turret", "x": 76, "y": 29 },
+            { "building": "turret", "x": 83, "y": 29 },
+            { "building": "turret", "x": 80, "y": 26 },
+            { "building": "turret", "x": 44, "y": 20 },
+            { "building": "turret", "x": 52, "y": 20 },
+            { "building": "turret", "x": 48, "y": 22 },
+            { "unit": "harvester", "x": 58, "y": 16, "count": 2 },
+            { "unit": "craftsman", "x": 47, "y": 16, "count": 1 },
+            { "unit": "shieldTrooper", "x": 18, "y": 25, "count": 3, "tag": "garrison" },
+            { "unit": "rocketTrooper", "x": 80, "y": 23, "count": 3, "tag": "garrison" },
+            { "unit": "flameMech", "x": 46, "y": 24, "count": 2 },
+            { "unit": "railgunCar", "x": 50, "y": 24, "count": 1 }
+          ]
+        }
+      ],
+      "objectives": {
+        "main": { "type": "destroyBuilding", "building": "cc", "text": "摧毁熔炉帝国的指挥中心" },
+        "optional": []
+      }
+    }
+  ],
+  "skirmish": {
+    "startUnits": {
+      "dome":  [["engineer", 3], ["lightInfantry", 3]],
+      "forge": [["craftsman", 1], ["harvester", 1], ["shieldTrooper", 3]]
+    },
+    "maps": [
+      {
+        "id": "frost-duel", "name": "冰原对决", "music": "tundra", "desc": "80×80 冻原 · 中央冰湖 · 2 人",
+        "width": 80, "height": 80, "seed": 4401, "baseTerrain": "tundra",
+        "terrain": [ { "type": "desert", "x": 40, "y": 40, "rx": 6, "ry": 6, "noise": 0.5 } ],
+        "rivers": [
+          { "type": "icewater", "width": 5, "points": [[28, 34], [36, 28], [44, 28]] },
+          { "type": "icewater", "width": 5, "points": [[36, 52], [44, 52], [52, 46]] }
+        ],
+        "bridges": [],
+        "clusters": [
+          { "type": "iceberg", "x": 20, "y": 56, "r": 3, "density": 0.5 },
+          { "type": "iceberg", "x": 60, "y": 24, "r": 3, "density": 0.5 },
+          { "type": "rock", "x": 40, "y": 14, "r": 2, "density": 0.5 },
+          { "type": "rock", "x": 40, "y": 66, "r": 2, "density": 0.5 }
+        ],
+        "scatter": { "rock": 30, "iceberg": 30, "ruins": 8 },
+        "ore": [
+          { "x": 19, "y": 9, "r": 2.5, "nodes": 10, "amount": 3000 },
+          { "x": 61, "y": 71, "r": 2.5, "nodes": 10, "amount": 3000 },
+          { "x": 9, "y": 22, "r": 2, "nodes": 7, "amount": 2500 },
+          { "x": 71, "y": 58, "r": 2, "nodes": 7, "amount": 2500 },
+          { "x": 40, "y": 40, "r": 3, "nodes": 14, "amount": 5000 },
+          { "x": 66, "y": 12, "r": 2.5, "nodes": 9, "amount": 4000 },
+          { "x": 14, "y": 68, "r": 2.5, "nodes": 9, "amount": 4000 }
+        ],
+        "starts": [ { "x": 8, "y": 8 }, { "x": 69, "y": 69 } ]
+      },
+      {
+        "id": "magma-crater", "name": "熔岩环形山", "music": "lava", "desc": "96×72 熔岩地 · 环形熔岩湖 · 三座桥",
+        "width": 96, "height": 72, "seed": 5507, "baseTerrain": "lavaland",
+        "terrain": [
+          { "type": "desert", "x": 10, "y": 36, "rx": 10, "ry": 14, "noise": 0.5 },
+          { "type": "desert", "x": 86, "y": 36, "rx": 10, "ry": 14, "noise": 0.5 }
+        ],
+        "rivers": [
+          { "type": "lava", "width": 4, "points": [[36, 12], [48, 8], [60, 12], [66, 24], [66, 48], [60, 60], [48, 64], [36, 60], [30, 48], [30, 24], [36, 12]] }
+        ],
+        "bridges": [
+          { "x": 26, "y": 34, "w": 9, "h": 3 },
+          { "x": 61, "y": 34, "w": 9, "h": 3 },
+          { "x": 46, "y": 58, "w": 3, "h": 9 }
+        ],
+        "clusters": [
+          { "type": "rock", "x": 48, "y": 36, "r": 2, "density": 0.4 },
+          { "type": "rock", "x": 20, "y": 10, "r": 3, "density": 0.5 },
+          { "type": "rock", "x": 76, "y": 62, "r": 3, "density": 0.5 }
+        ],
+        "scatter": { "rock": 40, "ruins": 10 },
+        "ore": [
+          { "x": 13, "y": 24, "r": 2.5, "nodes": 9, "amount": 3000 },
+          { "x": 83, "y": 48, "r": 2.5, "nodes": 9, "amount": 3000 },
+          { "x": 42, "y": 30, "r": 3, "nodes": 12, "amount": 5000 },
+          { "x": 54, "y": 42, "r": 3, "nodes": 12, "amount": 5000 },
+          { "x": 14, "y": 60, "r": 2, "nodes": 7, "amount": 2500 },
+          { "x": 82, "y": 12, "r": 2, "nodes": 7, "amount": 2500 }
+        ],
+        "starts": [ { "x": 6, "y": 34 }, { "x": 87, "y": 34 } ]
+      },
+      {
+        "id": "desert-cross", "name": "荒漠十字", "music": "fortress", "desc": "96×96 荒漠 · 十字冰河 · 四座桥",
+        "width": 96, "height": 96, "seed": 6613, "baseTerrain": "desert",
+        "terrain": [
+          { "type": "tundra", "x": 80, "y": 16, "rx": 18, "ry": 14, "noise": 0.5 },
+          { "type": "lavaland", "x": 16, "y": 80, "rx": 16, "ry": 14, "noise": 0.5 }
+        ],
+        "rivers": [
+          { "type": "icewater", "width": 4, "points": [[48, -2], [46, 30], [49, 66], [48, 98]] },
+          { "type": "icewater", "width": 4, "points": [[-2, 48], [30, 50], [66, 46], [98, 48]] }
+        ],
+        "bridges": [
+          { "x": 42, "y": 20, "w": 10, "h": 3 },
+          { "x": 43, "y": 74, "w": 10, "h": 3 },
+          { "x": 20, "y": 44, "w": 3, "h": 10 },
+          { "x": 74, "y": 42, "w": 3, "h": 10 }
+        ],
+        "clusters": [
+          { "type": "ruins", "x": 30, "y": 30, "r": 3, "density": 0.5 },
+          { "type": "ruins", "x": 66, "y": 66, "r": 3, "density": 0.5 },
+          { "type": "rock", "x": 66, "y": 28, "r": 3, "density": 0.5 },
+          { "type": "rock", "x": 28, "y": 66, "r": 3, "density": 0.5 }
+        ],
+        "scatter": { "rock": 50, "ruins": 20, "iceberg": 10 },
+        "ore": [
+          { "x": 18, "y": 10, "r": 2.5, "nodes": 10, "amount": 3000 },
+          { "x": 78, "y": 86, "r": 2.5, "nodes": 10, "amount": 3000 },
+          { "x": 8, "y": 30, "r": 2.5, "nodes": 8, "amount": 3000 },
+          { "x": 88, "y": 66, "r": 2.5, "nodes": 8, "amount": 3000 },
+          { "x": 78, "y": 22, "r": 3, "nodes": 12, "amount": 5000 },
+          { "x": 18, "y": 74, "r": 3, "nodes": 12, "amount": 5000 }
+        ],
+        "starts": [ { "x": 8, "y": 8 }, { "x": 85, "y": 85 } ]
+      }
+    ]
+  }
+}

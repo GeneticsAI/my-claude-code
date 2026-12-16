@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .cursor/
 .claude/settings.local.json
+
+# 钢潮指令：在 Mac 上由 tools/make-mac-app.sh 生成
+steel-tide/钢潮指令.app/

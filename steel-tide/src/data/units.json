@@ -1,0 +1,91 @@
+{
+  "_说明": "speed=格/秒, sight/range=格, cooldown=秒, buildTime=秒。producedBy=可生产该单位的建筑, requires=科技前置建筑。",
+  "weapons": {
+    "rifle":        { "name": "突击步枪",   "type": "machinegun", "damage": 12, "range": 4.5, "cooldown": 0.7, "fx": "tracer" },
+    "carMG":        { "name": "双联机枪",   "type": "machinegun", "damage": 20, "range": 5.0, "cooldown": 0.55, "fx": "tracer" },
+    "heavyCannon":  { "name": "120mm 主炮", "type": "cannon",     "damage": 45, "range": 5.5, "cooldown": 1.8, "fx": "shell", "projectileSpeed": 14, "splash": 0.6 },
+    "shieldBash":   { "name": "盾击",       "type": "machinegun", "damage": 8,  "range": 1.3, "cooldown": 0.5, "fx": "melee" },
+    "rocketTube":   { "name": "反装甲火箭", "type": "rocket",     "damage": 30, "range": 5.0, "cooldown": 2.0, "fx": "rocket", "projectileSpeed": 9 },
+    "railgun":      { "name": "磁轨主炮",   "type": "cannon",     "damage": 60, "range": 8.0, "cooldown": 3.0, "fx": "rail", "bonusVs": { "building": 1.5 } },
+    "flamethrower": { "name": "熔炉喷焰",   "type": "flame",      "damage": 35, "range": 2.6, "cooldown": 1.0, "fx": "flame", "splash": 1.2 },
+    "turretCannon": { "name": "电磁炮",     "type": "cannon",     "damage": 40, "range": 7.0, "cooldown": 1.5, "fx": "shell", "projectileSpeed": 16, "splash": 0.4 },
+    "turretRocket": { "name": "火箭巢",     "type": "rocket",     "damage": 28, "range": 7.0, "cooldown": 1.4, "fx": "rocket", "projectileSpeed": 10 }
+  },
+  "units": {
+    "engineer": {
+      "faction": "dome", "name": "工程师", "category": "infantry", "hp": 60, "armor": 0, "speed": 2.5, "sight": 5,
+      "cost": 150, "buildTime": 6, "producedBy": ["cc", "barracks"], "requires": [], "radius": 6,
+      "canHarvest": true, "harvestCapacity": 100, "harvestRate": 22, "canRepair": true,
+      "desc": "采矿、修理受损建筑、修复被摧毁建筑（造价 30%）"
+    },
+    "lightInfantry": {
+      "faction": "dome", "name": "轻步兵", "category": "infantry", "hp": 100, "armor": 5, "speed": 2.0, "sight": 6,
+      "cost": 100, "buildTime": 5, "producedBy": ["barracks"], "requires": ["barracks"], "radius": 6, "weapon": "rifle",
+      "desc": "基础作战单位，造价低，克制步兵"
+    },
+    "assaultCar": {
+      "faction": "dome", "name": "突击车", "category": "vehicle", "hp": 220, "armor": 15, "speed": 4.2, "sight": 7,
+      "cost": 450, "buildTime": 9, "producedBy": ["workshop"], "requires": ["workshop"], "radius": 10, "weapon": "carMG",
+      "turret": true, "turnRate": 7,
+      "desc": "速度快，适合骚扰与侦察"
+    },
+    "heavyTank": {
+      "faction": "dome", "name": "重型坦克", "category": "vehicle", "hp": 500, "armor": 35, "speed": 1.5, "sight": 6,
+      "cost": 900, "buildTime": 16, "producedBy": ["workshop"], "requires": ["workshop", "techcenter"], "radius": 13, "weapon": "heavyCannon",
+      "turret": true, "turnRate": 3,
+      "desc": "高血量重装主战坦克，移动缓慢"
+    },
+    "scoutDrone": {
+      "faction": "dome", "name": "侦察无人机", "category": "air", "hp": 80, "armor": 0, "speed": 5.0, "sight": 12,
+      "cost": 350, "buildTime": 8, "producedBy": ["workshop"], "requires": ["workshop", "techcenter"], "radius": 9,
+      "turnRate": 8,
+      "desc": "无武装，超大视野，用于揭开迷雾"
+    },
+    "craftsman": {
+      "faction": "forge", "name": "熔炉工匠", "category": "infantry", "hp": 60, "armor": 0, "speed": 2.1, "sight": 5,
+      "cost": 150, "buildTime": 6, "producedBy": ["cc", "barracks"], "requires": [], "radius": 6,
+      "canRepair": true,
+      "desc": "熔炉帝国的工程师：修理受损建筑、修复被摧毁建筑（造价 30%）"
+    },
+    "harvester": {
+      "faction": "forge", "name": "采矿机", "category": "vehicle", "hp": 180, "armor": 20, "speed": 1.8, "sight": 5,
+      "cost": 600, "buildTime": 12, "producedBy": ["refinery", "workshop"], "requires": ["refinery"], "radius": 13,
+      "canHarvest": true, "harvestCapacity": 200, "harvestRate": 30, "autoHarvest": true, "turnRate": 3,
+      "desc": "自动采矿的重型机械，可被攻击"
+    },
+    "shieldTrooper": {
+      "faction": "forge", "name": "盾兵", "category": "infantry", "hp": 180, "armor": 45, "speed": 1.6, "sight": 6,
+      "cost": 200, "buildTime": 7, "producedBy": ["barracks"], "requires": ["barracks"], "radius": 7, "weapon": "shieldBash",
+      "desc": "高护甲近战步兵，适合顶在阵线前方"
+    },
+    "rocketTrooper": {
+      "faction": "forge", "name": "火箭兵", "category": "infantry", "hp": 90, "armor": 5, "speed": 1.8, "sight": 6,
+      "cost": 300, "buildTime": 8, "producedBy": ["barracks"], "requires": ["barracks", "techcenter"], "radius": 6, "weapon": "rocketTube",
+      "desc": "对车辆威力巨大，也能打击飞行器"
+    },
+    "railgunCar": {
+      "faction": "forge", "name": "磁轨炮车", "category": "vehicle", "hp": 260, "armor": 20, "speed": 1.7, "sight": 8,
+      "cost": 1000, "buildTime": 16, "producedBy": ["workshop"], "requires": ["workshop", "techcenter"], "radius": 13, "weapon": "railgun",
+      "turret": true, "turnRate": 3,
+      "desc": "超远程火炮，对建筑额外 +50% 伤害"
+    },
+    "flameMech": {
+      "faction": "forge", "name": "喷火机甲", "category": "vehicle", "hp": 320, "armor": 30, "speed": 1.9, "sight": 6,
+      "cost": 750, "buildTime": 13, "producedBy": ["workshop"], "requires": ["workshop"], "radius": 12, "weapon": "flamethrower",
+      "turnRate": 4, "walker": true,
+      "desc": "近距离范围火焰伤害，克制步兵集群"
+    }
+  },
+  "upgrades": {
+    "armorPlating": {
+      "faction": "dome", "name": "装甲强化", "cost": 1500, "buildTime": 30, "producedBy": ["techcenter"], "requires": ["techcenter"],
+      "effect": { "category": "vehicle", "stat": "armor", "add": 10 },
+      "desc": "全部车辆护甲 +10"
+    },
+    "superheatedRounds": {
+      "faction": "forge", "name": "过热弹药", "cost": 1500, "buildTime": 30, "producedBy": ["techcenter"], "requires": ["techcenter"],
+      "effect": { "category": "vehicle", "stat": "damage", "mul": 1.15 },
+      "desc": "全部车辆武器伤害 +15%"
+    }
+  }
+}

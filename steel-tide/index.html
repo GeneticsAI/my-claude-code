@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钢潮指令 · Steel Tide Command</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; user-select: none; -webkit-user-select: none; }
+  #wrap { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
+  #game { display: block; width: 1280px; height: 720px; cursor: none; background: #05070a; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #7fd8ff; font-size: 18px; text-align: center; padding: 40px; }
+  #overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(4,8,12,0.55); }
+  .panel { min-width: 460px; max-width: 760px; background: linear-gradient(180deg, rgba(22,32,42,0.97), rgba(12,17,23,0.97)); border: 1px solid #3f5a70; border-radius: 10px; padding: 28px 36px; color: #dfe9f1; box-shadow: 0 0 40px rgba(80,180,255,0.15), inset 0 0 0 1px rgba(255,255,255,0.03); }
+  .panel.main { background: none; border: none; box-shadow: none; text-align: center; }
+  .title { font-size: 76px; font-weight: 900; letter-spacing: 12px; background: linear-gradient(180deg, #e8f6ff 10%, #7fb8dc 45%, #ff9a4a 60%, #ff5a2a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 40px rgba(255,120,60,0.25); }
+  .subtitle { letter-spacing: 10px; color: #7f97aa; margin: 4px 0 34px; font-size: 14px; }
+  .menu { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .menu button { width: 260px; }
+  button { font: inherit; font-size: 16px; padding: 10px 22px; border-radius: 6px; border: 1px solid #45657e; background: #1c2a36; color: #e3eef6; cursor: pointer; transition: all .12s; }
+  button:hover:not(:disabled) { background: #2b4558; border-color: #7fd8ff; box-shadow: 0 0 12px rgba(127,216,255,0.3); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: linear-gradient(180deg, #d9653b, #9e3a1c); border-color: #ffb347; }
+  button.primary:hover { background: linear-gradient(180deg, #f07a4b, #b4482a); }
+  button.ghost { background: transparent; border-color: #34495a; color: #7f97aa; font-size: 13px; }
+  h2 { margin: 0 0 18px; font-size: 26px; letter-spacing: 3px; color: #e8f6ff; }
+  h2.win { color: #9fffb0; } h2.lose { color: #ff8a6a; }
+  label { display: flex; align-items: center; gap: 12px; margin: 12px 0; font-size: 15px; }
+  select, input[type=range] { flex: 1; font: inherit; font-size: 14px; padding: 6px; background: #0e151b; color: #dfe9f1; border: 1px solid #3f5a70; border-radius: 4px; }
+  .row { display: flex; gap: 12px; justify-content: flex-end; margin-top: 22px; }
+  .levels { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+  .level { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+  .level span { font-size: 12px; color: #9fb2c2; }
+  .brief { line-height: 1.75; color: #c9d6e0; margin-bottom: 16px; font-size: 15px; }
+  .objs { background: rgba(0,0,0,0.3); padding: 12px 16px; border-left: 3px solid #ffb347; line-height: 1.8; font-size: 14px; }
+  .hint { color: #8fa3b4; font-size: 13px; margin-top: 10px; line-height: 1.6; }
+  .foot { margin-top: 40px; color: #56697a; font-size: 12px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 24px; margin: 12px 0 16px; font-size: 14px; color: #9fb2c2; }
+  .stats b { color: #fff; font-size: 18px; margin-left: 6px; }
+  table.keys { border-collapse: collapse; font-size: 14px; }
+  table.keys td { padding: 5px 12px 5px 0; vertical-align: top; } table.keys td:first-child { color: #ffd34d; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="overlay"></div>
+  <div id="loading">正在加载《钢潮指令》…</div>
+</div>
+<!-- 数据包（JSON 的副本，用于双击 file:// 打开时的回退；以本地服务器运行时直接读取 src/data/*.json） -->
+<script src="src/data/bundle.js"></script>
+<script src="src/map.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/units.js"></script>
+<script src="src/buildings.js"></script>
+<script src="src/economy.js"></script>
+<script src="src/fog.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

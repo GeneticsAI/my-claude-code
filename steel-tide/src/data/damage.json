@@ -1,0 +1,7 @@
+{
+  "_说明": "攻击类型 → 目标类型 的伤害倍率。倍率为 0 表示无法攻击该类目标。实际伤害 = 攻击力 × 倍率 × (1 - 护甲/100)，最低 1。",
+  "machinegun": { "infantry": 1.5, "vehicle": 0.4, "building": 0.3, "air": 0.8 },
+  "cannon":     { "infantry": 0.8, "vehicle": 1.2, "building": 1.0, "air": 0.0 },
+  "rocket":     { "infantry": 0.6, "vehicle": 1.5, "building": 0.8, "air": 1.2 },
+  "flame":      { "infantry": 2.0, "vehicle": 0.5, "building": 0.4, "air": 0.0 }
+}
