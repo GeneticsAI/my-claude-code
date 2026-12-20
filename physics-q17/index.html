@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第17题动画讲解</title>
+<meta name="claude:search" content="一道初中物理力电综合题的动画讲解页：电动汽车在水平路面匀速行驶，求驱动电机的电功率和线圈电阻。点击播放后，汽车动画、受力箭头和功率分配条随中文配音一步步出现，旁边的板书同步高亮每一行算式，可按步骤跳转、暂停和调语速。类似带配音的课堂微课或解题视频。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=STIX+Two+Text:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#15171b,#eef0f3);--mut:light-dark(#5c626c,#9ca3ad);
+--line:light-dark(#e3e6ea,#283039);--soft:light-dark(#f3f5f8,#171c22);
+--blue:light-dark(#1f4fe0,#7898ff);--red:light-dark(#d4361f,#ff6f5b);--yel:light-dark(#f2c200,#ffd42a);
+--gn:light-dark(#6a2fd4,#b9a0ff);--hl:light-dark(#fff0a3,#3d3510);
+--sky1:light-dark(#86c6ff,#0a1222);--sky2:light-dark(#e4f3ff,#1b2844);--sun:light-dark(#fff0b0,#efe9d2);
+--hill1:light-dark(#cde4f4,#18223a);--hill2:light-dark(#afd0e8,#121a2b);
+--road:light-dark(#40454e,#23272d);--kerb:light-dark(#c8cdd5,#3a4049);--ground:light-dark(#dee4ea,#12161b);
+--post:light-dark(#8d97a5,#3c4451);--car:light-dark(#fbfcfd,#d8dde5);--carline:light-dark(#252a32,#0a0c0f);
+--glass:light-dark(#2e3c55,#40557c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:6px}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:0 0 10px;font-weight:900}
+.ans{margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mut)}
+.ans b{color:var(--ink)}
+var{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;font-size:1.1em;padding-right:.04em}
+sub{font-size:.68em;vertical-align:-.25em;line-height:0}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:start;padding-top:12px}
+@media(max-width:880px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:var(--sky2)}
+.stage>svg{display:block;width:100%;height:auto}
+#prog{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--yel);transition:width .5s}
+#big{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;border:0;background:rgba(8,12,20,.30);color:#fff;font-size:17px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+#big[hidden]{display:none}
+#big i{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#big:focus-visible i{outline:4px solid var(--yel);outline-offset:3px}
+.flow{margin-top:14px}
+.cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin-bottom:6px}
+.cap b{color:var(--ink)}
+.bar{position:relative;display:flex;height:56px;border-radius:12px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+#ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+#ph[hidden]{display:none}
+.seg{display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;font-weight:700;font-size:15px;line-height:1.25;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.seg small{font-size:13px;font-weight:500}
+#se{background:var(--yel);color:#2a2200}
+#sm{background:var(--blue);color:light-dark(#fff,#0b1022)}
+#sh{background:var(--red);color:light-dark(#fff,#220904)}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font-size:15px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+#play{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:0 22px;font-weight:700;min-width:112px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#status{margin-left:auto;font-size:13px;color:var(--mut)}
+.steps{position:relative;display:flex;gap:6px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:thin}
+.steps button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.steps button.done{background:var(--soft);color:var(--mut)}
+.steps button.cur{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+#sub{margin-top:10px;min-height:5.2em;font-size:clamp(17px,1.9vw,20px);line-height:1.6;padding:14px 18px;border-radius:14px;background:var(--soft)}
+#sub b{background:var(--hl);padding:0 .2em;border-radius:4px}
+.board{background:var(--soft);border-radius:16px;padding:18px clamp(14px,2vw,24px) 20px}
+.board h2{font-size:15px;color:var(--mut);margin:18px 0 4px;font-weight:700}
+.board h2:first-child{margin-top:0}
+.ln{margin:0 -10px;padding:5px 10px;border-radius:8px;font-size:17px;line-height:1.6;transition:opacity .4s,background-color .4s}
+.board.run .ln.fut{opacity:.28}
+.ln.cur{background:var(--hl)}
+.ln.bad{color:var(--red)}
+.ln.fin{font-size:19px;font-weight:700}
+.note{font-size:14px;color:var(--mut);margin:2px 0 0}
+.orig h2{font-size:20px;margin:0 0 8px}
+.orig p{max-width:70ch;margin:0 0 10px}
+.orig .wrap{border-top:1px solid var(--line);padding-top:clamp(18px,3vw,30px)}
+/* scene */
+.s1{stop-color:var(--sky1)}.s2{stop-color:var(--sky2)}
+.sun{fill:var(--sun)}.h1{fill:var(--hill1)}.h2{fill:var(--hill2)}
+.road{fill:var(--road)}.kerb{fill:var(--kerb)}.ground{fill:var(--ground)}.post{fill:var(--post)}
+.lamp{fill:var(--sun)}
+.body{fill:var(--car);stroke:var(--carline);stroke-width:2.5;stroke-linejoin:round}
+.glass{fill:var(--glass)}.pillar{fill:var(--car)}
+.arch{fill:#121418}.tyre{fill:#1d2025}.rim{fill:#c6cbd3}.hub{fill:#5b626d}
+.spk{stroke:#5b626d;stroke-width:3.5;stroke-linecap:round}
+.bat{fill:var(--yel);stroke:var(--carline);stroke-width:1.5}
+.wire{fill:none;stroke:var(--carline);stroke-width:4;stroke-linecap:round}
+.amp{fill:none;stroke:var(--yel);stroke-width:4;stroke-linecap:round;stroke-dasharray:4 8;opacity:0}
+.flowon .amp{opacity:1;animation:amp .45s linear infinite}
+@keyframes amp{from{stroke-dashoffset:12}to{stroke-dashoffset:0}}
+.motor{fill:#9aa3b2;stroke:var(--carline);stroke-width:2;transition:fill .6s}
+.coil{fill:none;stroke:#b4691f;stroke-width:2.5}
+.hot .motor{fill:var(--red)}
+.heat path{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linecap:round;opacity:0}
+.hot .heat path{animation:rise 1.3s ease-in infinite}
+.hot .heat path:nth-child(2){animation-delay:.43s}.hot .heat path:nth-child(3){animation-delay:.86s}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+.box rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5;opacity:.95}
+svg text{font-family:"Noto Sans SC","PingFang SC",sans-serif;fill:var(--ink);font-size:24px}
+svg .mi{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;font-size:27px}
+svg .sm{font-size:17px}
+svg .lbl{font-size:18px;fill:var(--mut)}
+.arw text{paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round;font-weight:700}
+.arw .halo{stroke:var(--bg);stroke-width:13;stroke-linecap:round;opacity:.85}
+.arw line:not(.halo){stroke-width:7;stroke-linecap:round}
+.fB line:not(.halo){stroke:var(--blue)}.fB polygon,.fB text{fill:var(--blue)}
+.fR line:not(.halo){stroke:var(--red)}.fR polygon,.fR text{fill:var(--red)}
+.fG line:not(.halo){stroke:var(--gn)}.fG polygon,.fG text,.fG circle{fill:var(--gn)}
+.nv{display:none}
+@media(max-width:560px){.wv{display:none}.nv{display:inline}svg text.big,.arw text{font-size:34px}svg .big .mi,.arw .mi{font-size:38px}.arw .sm{font-size:24px}#fv1,#fv2{display:none}#batt{font-size:22px}}
+.lead{stroke:var(--mut);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.opt{opacity:0;transition:opacity .5s}.opt.on{opacity:1}
+.pop{animation:pop .7s ease-out}
+@keyframes pop{0%{opacity:.2}50%{opacity:1;fill:var(--red)}100%{opacity:1}}
+.spin{animation:spin 1.18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dash{animation:dash .5s linear infinite}
+@keyframes dash{to{transform:translateX(-80px)}}
+.posts{animation:posts 1.25s linear infinite}
+@keyframes posts{to{transform:translateX(-200px)}}
+.bob{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+@media(prefers-reduced-motion:reduce){.spin,.dash,.posts,.bob,.pop,.flowon .amp,.hot .heat path{animation:none!important}.hot .heat path{opacity:1}.seg,.ln,.opt,#prog{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>电动汽车：电机功率与线圈电阻</h1>
+<p class="ans"><span>初中物理第 17 题 · 动画 + 语音讲解</span><span>答案：<b>(1) <var>P</var><sub>电</sub> = 1.5×10⁴ W</b>　<b>(2) <var>R</var> = 1.2 Ω</b></span></p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap main">
+<section>
+<div class="stage">
+<svg id="scene" viewBox="0 0 800 420" role="img" aria-label="电动汽车在水平路面上匀速行驶，图中标出电动机、蓄电池、受力和速度">
+<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>
+<rect width="800" height="280" fill="url(#gsky)"/>
+<circle class="sun" cx="318" cy="58" r="22"/>
+<path class="h1" d="M0 214C110 168 220 196 330 180C440 164 540 200 650 176C720 162 770 178 800 172V280H0Z"/>
+<path class="h2" d="M0 246C130 214 250 240 380 226C500 212 620 246 800 222V280H0Z"/>
+<g class="posts mv" id="posts"></g>
+<rect class="kerb" y="266" width="800" height="10"/>
+<rect class="road" y="276" width="800" height="86"/>
+<g class="dash mv" id="dash"></g>
+<rect y="350" width="800" height="3" fill="#fff" opacity=".7"/>
+<rect class="kerb" y="362" width="800" height="8"/>
+<rect class="ground" y="370" width="800" height="50"/>
+
+<g class="bob" id="car">
+<path class="body" d="M236 300L230 262Q230 246 246 240L286 228Q320 186 364 176L470 174Q502 176 528 200L556 224Q604 230 616 248Q624 264 621 288Q620 300 608 300Z"/>
+<path class="glass" d="M300 228Q328 192 366 184L466 182Q492 184 512 204L534 228Z"/>
+<rect class="pillar" x="408" y="180" width="10" height="50"/>
+<path d="M413 232V298" stroke="var(--carline)" stroke-width="2" opacity=".35"/>
+<rect x="380" y="242" width="20" height="5" rx="2" fill="var(--carline)" opacity=".45"/>
+<rect x="486" y="242" width="20" height="5" rx="2" fill="var(--carline)" opacity=".45"/>
+<path d="M600 240Q614 242 618 256H600Z" fill="#ffe9a0" stroke="var(--carline)" stroke-width="1.5"/>
+<rect x="231" y="250" width="9" height="16" rx="2" fill="#e0402a"/>
+<rect class="bat" x="346" y="268" width="138" height="26" rx="4"/>
+<path d="M380 268v26M414 268v26M448 268v26" stroke="var(--carline)" stroke-width="1.2" opacity=".45"/>
+<text x="415" y="288" text-anchor="middle" class="sm" id="batt" style="fill:#2a2200">蓄电池</text>
+<path class="wire" d="M346 281C328 281 320 270 314 258"/>
+<path class="amp" d="M346 281C328 281 320 270 314 258"/>
+<line x1="304" y1="256" x2="304" y2="300" stroke="#6b7280" stroke-width="5"/>
+<circle class="motor" cx="304" cy="246" r="15"/>
+<path class="coil" d="M294 246q2.5-7 5 0t5 0t5 0t5 0"/>
+<g class="heat"><path d="M294 228q-5-6 0-12t0-12"/><path d="M304 226q-5-6 0-12t0-12"/><path d="M314 228q-5-6 0-12t0-12"/></g>
+<path class="arch" d="M266 300A38 38 0 0 1 342 300Z"/>
+<path class="arch" d="M488 300A38 38 0 0 1 564 300Z"/>
+<g id="wheels"></g>
+</g>
+
+<g class="box opt" id="gUI">
+<g class="wv"><rect x="20" y="18" width="214" height="112" rx="12"/>
+<text x="38" y="46" class="lbl">电动机（线圈电阻 <tspan class="mi" style="font-size:20px">R</tspan> = ?）</text>
+<text x="38" y="82"><tspan class="mi">U</tspan> = 300 V</text>
+<text x="38" y="117"><tspan class="mi">I</tspan> = 50 A</text></g>
+<g class="nv"><rect x="12" y="12" width="236" height="124" rx="14"/>
+<text x="32" y="62" class="big"><tspan class="mi">U</tspan> = 300 V</text>
+<text x="32" y="116" class="big"><tspan class="mi">I</tspan> = 50 A</text></g>
+<path class="lead" d="M150 136L292 236"/>
+</g>
+<g class="box opt" id="gMV">
+<g class="wv"><rect x="566" y="18" width="214" height="90" rx="12"/>
+<text x="584" y="54"><tspan class="mi">m</tspan> = 3×10³ kg</text>
+<text x="584" y="92"><tspan class="mi">v</tspan> = <tspan class="vtx">36 km/h</tspan></text></g>
+<g class="nv"><rect x="528" y="12" width="260" height="124" rx="14"/>
+<text x="546" y="62" class="big"><tspan class="mi">m</tspan> = 3×10³ kg</text>
+<text x="546" y="116" class="big"><tspan class="mi">v</tspan> = <tspan class="vtx">36 km/h</tspan></text></g>
+</g>
+
+<g class="arw fG opt" id="gGN">
+<line class="halo" x1="430" y1="250" x2="430" y2="132"/><line class="halo" x1="430" y1="250" x2="430" y2="380"/>
+<line x1="430" y1="250" x2="430" y2="136"/><polygon points="418,140 430,114 442,140"/>
+<line x1="430" y1="250" x2="430" y2="374"/><polygon points="418,372 430,398 442,372"/>
+<circle cx="430" cy="250" r="6"/>
+<text x="446" y="136"><tspan class="mi">F</tspan><tspan class="sm" dy="5">支</tspan></text>
+<text x="446" y="398"><tspan class="mi">G</tspan> = <tspan class="mi">mg</tspan></text>
+</g>
+<g class="arw fB opt" id="gF1">
+<line class="halo" x1="622" y1="262" x2="728" y2="262"/>
+<line x1="622" y1="262" x2="726" y2="262"/><polygon points="722,250 748,262 722,274"/>
+<text x="684" y="238" text-anchor="middle"><tspan class="mi">F</tspan><tspan class="opt" id="fv1"> = 1200 N</tspan></text>
+</g>
+<g class="arw fR opt" id="gF2">
+<line class="halo" x1="228" y1="262" x2="122" y2="262"/>
+<line x1="228" y1="262" x2="124" y2="262"/><polygon points="128,250 102,262 128,274"/>
+<text x="166" y="238" text-anchor="middle"><tspan class="mi">F</tspan><tspan class="sm" dy="5">阻</tspan><tspan dy="-5" class="opt" id="fv2"> = 1200 N</tspan></text>
+</g>
+</svg>
+<div id="prog"></div>
+<button type="button" id="big" aria-label="播放讲解"><i><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#15171b"/></svg></i><span>点击播放讲解（约 3 分钟）</span></button>
+</div>
+
+<div class="flow">
+<div class="cap"><span>电机消耗的电功率去了哪里</span><b id="tot" hidden><var>P</var><sub>电</sub> = 15000 W</b></div>
+<div class="bar"><div id="ph"><span><var>P</var><sub>电</sub> = ?</span></div><div class="seg" id="sm"><span><var>P</var><sub>机</sub> 机械功率</span><small>12000 W</small></div><div class="seg" id="se"></div><div class="seg" id="sh"><span><var>P</var><sub>热</sub></span><small id="shv">3000 W</small></div></div>
+</div>
+
+<div class="ctl">
+<button type="button" class="btn" id="prev" aria-label="上一步"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button type="button" class="btn" id="play"><svg viewBox="0 0 24 24" id="pico"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>播放</span></button>
+<button type="button" class="btn" id="next" aria-label="下一步"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+<button type="button" class="btn" id="rate">语速 1×</button>
+<span id="status" aria-live="polite"></span>
+</div>
+<nav class="steps" id="steps" aria-label="讲解步骤"></nav>
+<div id="sub" aria-live="polite">点击 <b>播放</b>，动画和配音会一步一步讲完这道题；也可以点上面的步骤直接跳到某一步。右边的板书就是完整解答，播放时正在讲的那一行会高亮。</div>
+</section>
+
+<aside class="board" id="board" aria-label="板书">
+<h2>已知</h2>
+<p class="ln" data-c="c01"><var>m</var> = 3×10³ kg，<var>v</var> = 36 km/h</p>
+<p class="ln" data-c="c02"><var>U</var> = 300 V，<var>I</var> = 50 A</p>
+<p class="ln" data-c="c03"><var>F</var><sub>阻</sub> = <var>kmgv</var>，<var>k</var> = 4.0×10⁻³ s/m，<var>g</var> = 10 m/s²</p>
+<p class="ln" data-c="c04"><var>v</var> = 36 km/h = 36 ÷ 3.6 m/s = 10 m/s</p>
+<h2>第(1)问　电机的电功率</h2>
+<p class="ln" data-c="c05"><var>P</var><sub>电</sub> = <var>UI</var></p>
+<p class="ln" data-c="c06">= 300 V × 50 A = <b>1.5×10⁴ W</b></p>
+<p class="note">题中“输出电流、输出电压”指供给电机的电流和电压，所以 <var>UI</var> 是电机消耗的总电功率。</p>
+<h2>第(2)问　线圈电阻</h2>
+<p class="ln" data-c="c07">竖直方向：<var>F</var><sub>压</sub> = <var>G</var> = <var>mg</var></p>
+<p class="ln" data-c="c08">匀速行驶：<var>F</var> = <var>F</var><sub>阻</sub></p>
+<p class="ln" data-c="c09"><var>F</var><sub>阻</sub> = <var>kmgv</var> = 4.0×10⁻³ × 3×10³ × 10 × 10 N = 1200 N</p>
+<p class="ln" data-c="c10"><var>P</var><sub>机</sub> = <var>W</var>/<var>t</var> = <var>Fs</var>/<var>t</var> = <var>Fv</var></p>
+<p class="ln" data-c="c11">= 1200 N × 10 m/s = 1.2×10⁴ W</p>
+<p class="ln" data-c="c12">电能 → 机械能 + 内能（线圈发热）</p>
+<p class="ln" data-c="c13"><var>P</var><sub>热</sub> = <var>P</var><sub>电</sub> − <var>P</var><sub>机</sub> = 15000 W − 12000 W = 3000 W</p>
+<p class="ln" data-c="c14"><var>P</var><sub>热</sub> = <var>I</var>²<var>R</var>，所以 <var>R</var> = <var>P</var><sub>热</sub> / <var>I</var>²</p>
+<p class="ln" data-c="c15"><var>R</var> = 3000 W ÷ (50 A)² = <b>1.2 Ω</b></p>
+<h2>易错提醒</h2>
+<p class="ln bad" data-c="c16">✗ <var>R</var> = <var>P</var><sub>电</sub> / <var>I</var>² = 15000 ÷ 2500 Ω = 6 Ω</p>
+<p class="ln" data-c="c17">电动机不是纯电阻用电器，只有发热部分满足 <var>P</var><sub>热</sub> = <var>I</var>²<var>R</var>；<var>P</var><sub>电</sub>/<var>I</var>² 就是 <var>U</var>/<var>I</var>，同样不能求线圈电阻。</p>
+<h2>答</h2>
+<p class="ln fin" data-c="c18">(1) <var>P</var><sub>电</sub> = 1.5×10⁴ W　(2) <var>R</var> = 1.2 Ω</p>
+</aside>
+</div></main>
+
+<section class="band orig"><div class="wrap">
+<h2>原题</h2>
+<p>17. 某辆以蓄电池为驱动能源的汽车总质量 <var>m</var> = 3×10³ kg。当它在水平路面上以 <var>v</var> = 36 km/h 的速度匀速行驶时，驱动电机的输出电流 <var>I</var> = 50 A，输出电压 <var>U</var> = 300 V。如果该汽车在平直公路上行驶时所受阻力跟行驶速率和汽车对地面的压力的乘积成正比，即 <var>F</var><sub>阻</sub> = <var>kmgv</var>，其中 <var>g</var> 取 10 m/s²，<var>k</var> = 4.0×10⁻³ s/m，那么在此行驶状态下：</p>
+<p>(1) 驱动电机的输出功率 <var>P</var><sub>电</sub> 为多少？<br>(2) 驱动电机的线圈电阻为多少？</p>
+<p class="note">配音为离线语音合成；没有声音时请检查设备静音键或音量。</p>
+</div></section>
+
+<script type="application/json" id="cues">
+[
+{"id":"c01","s":0,"sub":"一辆电动汽车，质量 <var>m</var> = 3×10³ kg，在水平路面上以 <var>v</var> = 36 km/h 匀速行驶。","say":"我们来看第十七题。一辆以蓄电池为动力的汽车，总质量 m 是三乘十的三次方千克，在水平路面上，以每小时三十六千米的速度匀速行驶。"},
+{"id":"c02","s":0,"sub":"供给驱动电机的电压 <var>U</var> = 300 V，电流 <var>I</var> = 50 A。","say":"这时，供给驱动电机的电压 U 是三百伏，电流 I 是五十安。"},
+{"id":"c03","s":0,"sub":"阻力 <var>F</var><sub>阻</sub> = <var>kmgv</var>，<var>k</var> = 4.0×10⁻³ s/m，<var>g</var> = 10 m/s²。求：(1) 电机的电功率 <var>P</var><sub>电</sub>；(2) 线圈电阻 <var>R</var>。","say":"汽车受到的阻力 F阻 等于 k m g v，其中 k 是四点零乘十的负三次方秒每米，g 取十米每二次方秒。题目要求：第一，电机的电功率；第二，电机线圈的电阻。"},
+{"id":"c04","s":1,"sub":"先统一单位：<var>v</var> = 36 km/h = 36 ÷ 3.6 m/s = <b>10 m/s</b>","say":"解题之前，先统一单位。速度三十六千米每时，除以三点六，等于十米每秒。"},
+{"id":"c05","s":2,"sub":"第(1)问：<var>U</var>、<var>I</var> 是加在电机上的，电机消耗的电功率 <var>P</var><sub>电</sub> = <var>UI</var>","say":"先看第一问。题中的电压和电流是加在电机上的，所以电机消耗的电功率，P电 等于 U 乘 I。"},
+{"id":"c06","s":2,"sub":"<var>P</var><sub>电</sub> = 300 V × 50 A = 15000 W = <b>1.5×10⁴ W</b>","say":"代入数据：三百伏乘五十安，等于一万五千瓦，也就是一点五乘十的四次方瓦。"},
+{"id":"c07","s":3,"sub":"第(2)问先做受力分析。竖直方向：重力与支持力平衡，汽车对地面的压力 <var>F</var><sub>压</sub> = <var>G</var> = <var>mg</var>","say":"再看第二问，先分析汽车受力。竖直方向上，重力和支持力平衡，所以汽车对地面的压力，就等于重力 m g。"},
+{"id":"c08","s":3,"sub":"水平方向：匀速行驶，牵引力与阻力是一对平衡力，<var>F</var> = <var>F</var><sub>阻</sub>","say":"水平方向上，汽车匀速行驶，牵引力 F 和阻力 F阻 是一对平衡力，所以 F 等于 F阻。"},
+{"id":"c09","s":3,"sub":"<var>F</var><sub>阻</sub> = <var>kmgv</var> = 4.0×10⁻³ × 3×10³ × 10 × 10 N = <b>1200 N</b>，所以 <var>F</var> = 1200 N","say":"阻力 F阻 等于 k m g v，等于四点零乘十的负三次方，乘三乘十的三次方，乘十，再乘十，结果是一千二百牛。所以牵引力也是一千二百牛。"},
+{"id":"c10","s":4,"sub":"牵引力的功率就是电机输出的机械功率：<var>P</var><sub>机</sub> = <var>W</var>/<var>t</var> = <var>Fs</var>/<var>t</var> = <var>Fv</var>","say":"牵引力推动汽车前进，它做功的功率，就是电机输出的机械功率。由 P 等于 W 比 t，等于 F s 比 t，得到 P机 等于 F 乘 v。"},
+{"id":"c11","s":4,"sub":"<var>P</var><sub>机</sub> = 1200 N × 10 m/s = <b>12000 W</b>","say":"代入数据：一千二百牛乘十米每秒，等于一万二千瓦。"},
+{"id":"c12","s":5,"sub":"电机消耗 15000 W，只有 12000 W 变成机械功率，其余的在线圈电阻上发热。","say":"电机消耗了一万五千瓦的电功率，却只有一万二千瓦变成了机械功率。剩下的去哪儿了？它在线圈电阻上，变成了热。"},
+{"id":"c13","s":5,"sub":"<var>P</var><sub>热</sub> = <var>P</var><sub>电</sub> − <var>P</var><sub>机</sub> = 15000 W − 12000 W = <b>3000 W</b>","say":"所以热功率 P热 等于 P电 减 P机，等于一万五千瓦减一万二千瓦，等于三千瓦。"},
+{"id":"c14","s":6,"sub":"线圈发热遵循焦耳定律：<var>P</var><sub>热</sub> = <var>I</var>²<var>R</var>，所以 <var>R</var> = <var>P</var><sub>热</sub> / <var>I</var>²","say":"线圈发热遵循焦耳定律，发热功率等于电流的平方乘电阻，也就是 P热 等于 I 方 R。所以，R 等于 P热 除以 I 的平方。"},
+{"id":"c15","s":6,"sub":"<var>R</var> = 3000 W ÷ (50 A)² = 3000 ÷ 2500 Ω = <b>1.2 Ω</b>","say":"代入数据：三千瓦除以五十安的平方，也就是三千除以两千五百，等于一点二欧。"},
+{"id":"c16","s":7,"sub":"常见错误：<var>R</var> = <var>P</var><sub>电</sub> / <var>I</var>² = 15000 ÷ 2500 Ω = 6 Ω ✗","say":"这里有一个常见的错误：直接用电功率除以电流的平方，算出六欧。这是错的。"},
+{"id":"c17","s":7,"sub":"电动机不是纯电阻用电器：电能大部分变成机械能，只有发热部分满足 <var>P</var><sub>热</sub> = <var>I</var>²<var>R</var>。<var>P</var><sub>电</sub>/<var>I</var>² 其实就是 <var>U</var>/<var>I</var>，同样不能用来求线圈电阻。","say":"因为电动机不是纯电阻用电器。电能大部分转化成了机械能，只有发热的那一小部分，才能用 I 方 R 来计算。而且，电功率除以电流的平方，其实就是电压除以电流，所以用 U 除以 I 求线圈电阻，同样是错的。"},
+{"id":"c18","s":8,"sub":"答：(1) <var>P</var><sub>电</sub> = <b>1.5×10⁴ W</b>；(2) 线圈电阻 <var>R</var> = <b>1.2 Ω</b>","say":"最后总结。第一问，电功率等于电压乘电流，等于一点五乘十的四次方瓦。第二问，由匀速得到牵引力等于阻力，算出机械功率一万二千瓦，再用能量守恒得到热功率三千瓦，最后由 P热 等于 I 方 R，求出线圈电阻是一点二欧。"}
+]
+</script>
+<script>
+{
+const cues = JSON.parse(document.getElementById('cues').textContent);
+const STEPS = ['读题','统一单位','第(1)问','受力分析','机械功率','热功率','求电阻','易错提醒','总结'];
+const N = cues.length, at = {};
+cues.forEach((q, n) => at[q.id] = n);
+const $ = id => document.getElementById(id);
+const scene = $('scene'), sub = $('sub'), board = $('board'), chips = $('steps'), status = $('status');
+const lines = [...board.querySelectorAll('.ln')];
+const INTRO = sub.innerHTML;
+const RATES = [1, 1.25, 0.8];
+const au = new Audio();
+au.preload = 'auto';
+const blobs = {};
+let i = -1, playing = false, ended = false, cueDone = false, token = 0, wait = 0, ri = 0;
+
+// scenery drawn from arrays
+const NS = 'http://www.w3.org/2000/svg';
+$('posts').innerHTML = [40, 240, 440, 640, 840].map(x =>
+  `<rect class="post" x="${x - 2.5}" y="190" width="5" height="78"/><path d="M${x} 192q0-10 14-10h10" fill="none" stroke="var(--post)" stroke-width="4"/><rect class="lamp" x="${x + 20}" y="180" width="16" height="7" rx="3"/>`).join('');
+$('dash').innerHTML = Array.from({length: 12}, (_, n) =>
+  `<rect x="${n * 80 - 40}" y="290" width="40" height="5" rx="2" fill="#fff" opacity=".7"/>`).join('');
+$('wheels').innerHTML = [304, 526].map(x =>
+  `<circle class="tyre" cx="${x}" cy="304" r="30"/><circle class="rim" cx="${x}" cy="304" r="17"/>` +
+  `<g class="spin" style="transform-origin:${x}px 304px">${[0, 72, 144, 216, 288].map(a => {
+    const r = a * Math.PI / 180;
+    return `<line class="spk" x1="${x}" y1="304" x2="${(x + 15 * Math.sin(r)).toFixed(1)}" y2="${(304 - 15 * Math.cos(r)).toFixed(1)}"/>`;
+  }).join('')}</g><circle class="hub" cx="${x}" cy="304" r="4.5"/>`).join('');
+
+chips.innerHTML = STEPS.map((s, n) => `<button type="button" data-s="${n}">${s}</button>`).join('');
+const firstOf = s => cues.findIndex(q => q.s === s);
+
+function tog(id, on) { $(id).classList.toggle('on', !!on); }
+
+function stage(k) {
+  const c = k < 0 ? N - 1 : k, has = id => c >= at[id];
+  tog('gMV', has('c01'));
+  tog('gUI', has('c02'));
+  const v = has('c04') ? '10 m/s' : '36 km/h';
+  for (const vt of scene.querySelectorAll('.vtx')) if (vt.textContent !== v) {
+    vt.textContent = v;
+    if (k >= 0) { vt.classList.remove('pop'); void vt.getBoundingClientRect(); vt.classList.add('pop'); }
+  }
+  scene.classList.toggle('flowon', has('c05'));
+  scene.classList.toggle('hot', has('c12'));
+  tog('gGN', k >= at.c07 && k <= at.c09);
+  tog('gF1', has('c08')); tog('gF2', has('c08'));
+  tog('fv1', has('c09')); tog('fv2', has('c09'));
+  let e = 0, m = 0, h = 0;
+  if (has('c06')) e = 100;
+  if (has('c11')) { e = 20; m = 80; }
+  if (has('c12')) { e = 0; h = 20; }
+  $('se').style.width = e + '%'; $('sm').style.width = m + '%'; $('sh').style.width = h + '%';
+  $('se').innerHTML = e === 100 ? '<span><var>P</var><sub>电</sub> = 15000 W</span>' : '<span>剩余</span><small>?</small>';
+  $('shv').textContent = has('c13') ? '3000 W' : '?';
+  $('ph').hidden = e + m + h > 0;
+  $('tot').hidden = !has('c11');
+}
+
+function render() {
+  stage(i);
+  board.classList.toggle('run', i >= 0);
+  for (const l of lines) {
+    const n = at[l.dataset.c];
+    l.classList.toggle('fut', i >= 0 && n > i);
+    l.classList.toggle('cur', n === i);
+  }
+  const s = i < 0 ? -1 : cues[i].s;
+  [...chips.children].forEach((b, n) => {
+    b.classList.toggle('cur', n === s);
+    b.classList.toggle('done', n < s);
+    if (n === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  const cb = chips.children[s];
+  if (cb) chips.scrollTo({left: cb.offsetLeft - chips.clientWidth / 2 + cb.clientWidth / 2, behavior: 'smooth'});
+  sub.innerHTML = i < 0 ? INTRO : cues[i].sub;
+  $('big').hidden = i >= 0 || playing;
+  $('prog').style.width = ((i + 1) / N * 100) + '%';
+  const pb = $('play');
+  pb.querySelector('span').textContent = playing ? '暂停' : ended ? '重播' : i >= 0 ? '继续' : '播放';
+  $('pico').innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 4.5v15l12.5-7.5z"/>';
+}
+
+function stopSound() {
+  au.onended = null; au.onerror = null;
+  try { au.pause(); } catch (e) {}
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+
+function go(k, autoplay) {
+  token++; clearTimeout(wait); stopSound();
+  i = Math.max(0, Math.min(N - 1, k)); ended = false; cueDone = false;
+  if (autoplay !== undefined) playing = autoplay;
+  render();
+  if (playing) say(i);
+}
+
+function say(k) {
+  const my = token, q = cues[k];
+  let fell = false;
+  const next = () => {
+    if (my !== token) return;
+    cueDone = true;
+    if (!playing) return;
+    if (k < N - 1) wait = setTimeout(() => { if (my === token && playing) go(k + 1); }, 550);
+    else { playing = false; ended = true; render(); }
+  };
+  const fallback = () => {
+    if (fell || my !== token) return;
+    fell = true; au.onended = null; au.onerror = null;
+    synth(q, next, my);
+  };
+  au.onended = next; au.onerror = fallback;
+  au.src = blobs[q.id] || `audio/${q.id}.mp3`;
+  au.defaultPlaybackRate = au.playbackRate = RATES[ri];
+  const p = au.play();
+  if (p) p.catch(err => {
+    if (my !== token) return;
+    if (err && err.name === 'NotAllowedError') { playing = false; render(); }
+    else fallback();
+  });
+}
+
+function synth(q, next, my) {
+  const ss = window.speechSynthesis;
+  const est = () => { wait = setTimeout(next, Math.max(2500, q.say.length * 230 / RATES[ri])); };
+  if (!ss || typeof SpeechSynthesisUtterance === 'undefined') { est(); return; }
+  const u = new SpeechSynthesisUtterance(q.say);
+  u.lang = 'zh-CN'; u.rate = RATES[ri];
+  const vs = ss.getVoices();
+  const v = vs.find(x => /^zh[-_](CN|Hans)/i.test(x.lang)) || vs.find(x => /^zh/i.test(x.lang));
+  if (v) u.voice = v;
+  u.onend = next;
+  u.onerror = () => { if (my === token && playing) est(); };
+  ss.cancel(); ss.speak(u);
+}
+
+function toggle() {
+  if (playing) {
+    playing = false; clearTimeout(wait);
+    if (!au.paused) au.pause();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    render(); return;
+  }
+  if (i < 0 || ended) { go(0, true); return; }
+  if (cueDone) { go(i + 1, true); return; }
+  if (au.onended && au.currentTime > 0 && !au.ended) {
+    playing = true; render();
+    au.play().catch(() => go(i, true));
+  } else go(i, true);
+}
+
+function step(d) {
+  const s = i < 0 ? 0 : cues[i].s;
+  const t = Math.max(0, Math.min(STEPS.length - 1, i < 0 ? 0 : s + d));
+  go(firstOf(t));
+}
+
+$('big').addEventListener('click', () => go(0, true));
+$('play').addEventListener('click', toggle);
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+$('rate').addEventListener('click', e => {
+  ri = (ri + 1) % RATES.length;
+  e.currentTarget.textContent = `语速 ${RATES[ri]}×`;
+  au.defaultPlaybackRate = au.playbackRate = RATES[ri];
+});
+chips.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) go(firstOf(+b.dataset.s), true);
+});
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('button,a,input,select,textarea')) return;
+  if (e.key === ' ') { e.preventDefault(); toggle(); }
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+
+(async () => {
+  let n = 0;
+  status.textContent = '配音加载中…';
+  await Promise.all(cues.map(async q => {
+    try {
+      const r = await fetch(`audio/${q.id}.mp3`);
+      if (!r.ok) throw new Error(r.status);
+      blobs[q.id] = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: 'audio/mpeg'}));
+    } catch (e) {}
+    n++;
+    status.textContent = `配音加载中 ${n}/${N}`;
+  }));
+  const ok = Object.keys(blobs).length;
+  status.textContent = ok === N ? '配音已就绪' : ok ? `已加载 ${ok}/${N} 段配音，其余用浏览器朗读` : '将用浏览器朗读';
+})();
+
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({i}));
+const start = d => { if (d && d.i >= 0 && d.i < N) i = d.i; render(); };
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
